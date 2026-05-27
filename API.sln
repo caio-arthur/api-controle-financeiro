@@ -1,0 +1,68 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36717.8
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "src", "src", "{02EA681E-C7D8-13C7-8484-4AC65E1B71E8}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "solution_items", "solution_items", "{9760F845-C712-489F-ACBB-AD53050EA665}"
+	ProjectSection(SolutionItems) = preProject
+		.dockerignore = .dockerignore
+		.env = .env
+		.gitignore = .gitignore
+		docker-compose.yml = docker-compose.yml
+		README.md = README.md
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "tests", "tests", "{4BAA175C-D6F7-47E5-B4D0-9316E454EDBB}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "API", "src\API\API.csproj", "{CBAFC0F9-5B69-AE5B-776E-B650E010DF04}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Domain", "src\Domain\Domain.csproj", "{558D3D31-4F4A-4439-A5CF-3A6EEF627B31}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Application", "src\Application\Application.csproj", "{49029656-DE26-4B32-8603-3249BDDFEC2F}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Infrastructure", "src\Infrastructure\Infrastructure.csproj", "{EF6CB94A-D292-40AC-8952-72D63A318FA0}"
+EndProject
+Project("{E53339B2-1760-4266-BCC7-CA923CBCF16C}") = "docker-compose", "docker-compose.dcproj", "{2C83B421-8E65-4D45-A8B4-8E06A4A8B112}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{CBAFC0F9-5B69-AE5B-776E-B650E010DF04}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CBAFC0F9-5B69-AE5B-776E-B650E010DF04}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CBAFC0F9-5B69-AE5B-776E-B650E010DF04}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CBAFC0F9-5B69-AE5B-776E-B650E010DF04}.Release|Any CPU.Build.0 = Release|Any CPU
+		{558D3D31-4F4A-4439-A5CF-3A6EEF627B31}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{558D3D31-4F4A-4439-A5CF-3A6EEF627B31}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{558D3D31-4F4A-4439-A5CF-3A6EEF627B31}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{558D3D31-4F4A-4439-A5CF-3A6EEF627B31}.Release|Any CPU.Build.0 = Release|Any CPU
+		{49029656-DE26-4B32-8603-3249BDDFEC2F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{49029656-DE26-4B32-8603-3249BDDFEC2F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{49029656-DE26-4B32-8603-3249BDDFEC2F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{49029656-DE26-4B32-8603-3249BDDFEC2F}.Release|Any CPU.Build.0 = Release|Any CPU
+		{EF6CB94A-D292-40AC-8952-72D63A318FA0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{EF6CB94A-D292-40AC-8952-72D63A318FA0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{EF6CB94A-D292-40AC-8952-72D63A318FA0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{EF6CB94A-D292-40AC-8952-72D63A318FA0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{2C83B421-8E65-4D45-A8B4-8E06A4A8B112}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2C83B421-8E65-4D45-A8B4-8E06A4A8B112}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2C83B421-8E65-4D45-A8B4-8E06A4A8B112}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2C83B421-8E65-4D45-A8B4-8E06A4A8B112}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(NestedProjects) = preSolution
+		{CBAFC0F9-5B69-AE5B-776E-B650E010DF04} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{558D3D31-4F4A-4439-A5CF-3A6EEF627B31} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{49029656-DE26-4B32-8603-3249BDDFEC2F} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+		{EF6CB94A-D292-40AC-8952-72D63A318FA0} = {02EA681E-C7D8-13C7-8484-4AC65E1B71E8}
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {009E07E5-5FAA-42A2-9C33-8F91B9BE4C2D}
+	EndGlobalSection
+EndGlobal
