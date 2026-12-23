@@ -1,52 +1,57 @@
-﻿## 🛠 Tech Stack
+# API Controle Financeiro
 
-O projeto utiliza **.NET 9**, seguindo os princípios da **Clean Architecture** e **CQRS**:
+API em C# e ASP.NET Core para um sistema de controle financeiro. A versão publicada inclui consulta a registros de auditoria, uma operação de recuperação de registro e processamento de notificações de domínio em segundo plano.
 
-- **Core:** .NET 9  
-- **Arquitetura:** Clean Architecture + CQRS  
-- **Banco de Dados:** PostgreSQL com Entity Framework Core 9  
-- **Mensageria Interna:** MediatR (Mediator Pattern)  
-- **Consultas Dinâmicas:** Gridify  
+## Como executar com Docker
 
----
+Com Git e Docker Compose instalados, clone o repositório:
 
-## 🏗 Estrutura da Arquitetura
+```bash
+git clone https://github.com/caio-arthur/api-controle-financeiro.git
+cd api-controle-financeiro
+```
 
-A solução é modularizada para garantir separação de responsabilidades:
+Crie um arquivo `.env` na raiz com os valores de exemplo abaixo. A senha é fictícia e serve apenas para o banco local da demonstração. `database` é o nome do serviço PostgreSQL na rede do Compose.
 
-| Camada        | Responsabilidade |
-|---------------|------------------|
-| **Domain (Core)** | Entidades, regras de negócio, enums e constantes. Sem dependências externas. |
-| **Application**  | Casos de uso (Commands/Queries), DTOs e interfaces. Onde reside o CQRS. |
-| **Infrastructure** | Implementação de acesso a dados (EF Core), migrations e serviços externos. |
-| **API** | Pontos de entrada (endpoints), configuração de DI e workers. |
+```dotenv
+ASPNETCORE_ENVIRONMENT=Development
+DATABASE_PROVIDER=PostgreSQL
+DB_HOST=database
+DB_PORT=5432
+DB_NAME=controle_financeiro
+DB_USER=app_local
+DB_PASSWORD=senha_ficticia_local
+```
 
----
-
-## 🚀 Como Executar
-
-1. Certifique-se de ter o **.NET SDK 9** instalado.  
-2. Clone o repositório.  
-3. Crie o arquivo `.env` a partir de `.env.example` e ajuste os valores locais, se necessário.
-4. Rode a aplicação com Docker:
 ```bash
 docker compose up --build
 ```
-5. Para rodar diretamente pelo .NET, configure a connection string `ConnectionStrings__DefaultConnection` no ambiente e execute:
+
+Abra [http://localhost:8080/swagger](http://localhost:8080/swagger). Use `GET /api/auditoria` e clique em **Try it out** para consultar os registros. Em um banco local recém-criado, a lista pode estar vazia até que existam registros de auditoria.
+
+## Auditoria e processamento em segundo plano
+
+O [controller de auditoria](src/API/Controllers/AuditoriaController.cs) encaminha a consulta ao MediatR. A recuperação de um registro também pode ser explorada em `POST /api/auditoria/{id}/recuperar-registro`, com um identificador válido do ambiente de teste.
+
+O [worker de Outbox](src/API/Workers/Outbox/ProcessadorOutboxBackgroundService.cs) lê mensagens pendentes do PostgreSQL em lotes, em ordem de criação. Ele publica notificações internas pelo MediatR e marca o processamento no banco. Falhas de processamento ficam registradas na mensagem.
+
+## Arquitetura
+
+| Camada | Responsabilidade |
+| --- | --- |
+| [Domain](src/Domain) | Entidades e regras de domínio |
+| [Application](src/Application) | Comandos, consultas e contratos de aplicação |
+| [Infrastructure](src/Infrastructure) | Persistência com Entity Framework Core e PostgreSQL |
+| [API](src/API) | Controllers, Swagger, configuração e workers |
+
+A solução usa .NET 9, Clean Architecture, CQRS, MediatR e Gridify.
+
+## Execução sem Docker e migrações
+
+Com o SDK .NET 9 e um PostgreSQL acessível, defina `ConnectionStrings__DefaultConnection` no ambiente com a conexão do banco local e rode `dotnet run --project src/API`. Consulte a URL exibida no terminal para acessar o Swagger.
+
+Para gerar uma migração com a ferramenta `dotnet-ef` 9, use:
+
 ```bash
-dotnet run --project src/API
+dotnet ef migrations add NomeDaMigracao --project src/Infrastructure --startup-project src/API --output-dir Migrations
 ```
-6. Acesse o Swagger em:
-https://localhost:8080/swagger 
-
----
-
-## 📁 Migrações de Banco de Dados
-
-- Para aplicar migrações do Entity Framework Core, utilize o seguinte comando:
-
-dotnet ef migrations add "Example" -p src/Infrastructure -s src/API -o Persistence/Migrations
-
-- Para remover a última migração, utilize: 
-
-dotnet ef migrations remove -p src/Infrastructure -s src/API --force
